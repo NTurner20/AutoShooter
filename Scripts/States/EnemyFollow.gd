@@ -15,5 +15,4 @@ func Physics_Update(delta: float):
 	if direction.length() > 400:
 		enemy.velocity = direction.normalized() * move_speed
 	if direction.length() < 200:
-		print('run')
 		Transitioned.emit(self,'run')

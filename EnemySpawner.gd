@@ -44,5 +44,5 @@ func get_spawn_position(center: Vector2, min_distance: float, max_distance: floa
 	var angle = randf() * 2.0 * PI
 	var distance = min_distance + (sqrt(randf()) * (max_distance - min_distance))
 	var x = center.x + distance * cos(angle)
-	var y = center.y + distance * cos(angle)
+	var y = center.y + distance * sin(angle)
 	return Vector2(x, y)
