@@ -60,7 +60,6 @@ func _process(delta):
 func level_up():
 	xp = 0
 	xp_next_level = round(1.3 * xp_next_level)
-	print(xp_next_level)
 	level = level + 1
 	pause_menu.level_up()
 	$SFX.stream = level_up_sound
@@ -68,29 +67,18 @@ func level_up():
 	
 
 func take_hit(body):
-	if body.is_in_group("enemies"):
-		if not invincible:
-			$SFX.stream = damage_sound
-			$SFX.play()
-			invincible = true
-			$Sprite2D/AnimationPlayer.play("flash")
-			health -= (body.damage - armor/2)
-			$CollisionShape2D.disabled = true
-			$Invincible.start()
-			if health <= 0:
-				die()
-	if body.is_in_group("enemy_bullets"):
-		if not invincible:
-			invincible = true
-			$Sprite2D/AnimationPlayer.play("flash")
-			health -= (body.damage - armor/2)
-			$CollisionShape2D.disabled = true
-			$Invincible.start()
-			if health <= 0:
-				die()
+	if not invincible and (body.is_in_group("enemies") or body.is_in_group("enemy_bullets")):
+		invincible = true
+		$SFX.stream = damage_sound
+		$SFX.play()
+		$Sprite2D/AnimationPlayer.play("flash")
+		health -= (body.damage - armor/2)
+		$CollisionShape2D.disabled = true
+		$Invincible.start()
+		if body.is_in_group("enemy_bullets"):
 			body.queue_free()
-			$SFX.stream = damage_sound
-			$SFX.play()
+		if health <= 0:
+			die()
 	
 		
 
